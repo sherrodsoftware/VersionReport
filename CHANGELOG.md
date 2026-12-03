@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Fathom** is in the built-in library, with its icon, bringing it to 101 apps.
+
 ## Version Report 2026.11.23
 
 - **Less redrawing.** Version Report's models now use Swift's Observation instead of `ObservableObject`, so a change redraws only the views that show it. Before, any change, such as a new status message, the end of a check, or selecting a row, redrew the whole window, sidebar, and detail panel. Menu commands are now built as small views, so their enabled state keeps following the selection.

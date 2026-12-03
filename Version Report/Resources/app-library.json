@@ -837,6 +837,14 @@
     "caskName": "figma"
   },
   {
+    "id": "fathom",
+    "name": "Fathom",
+    "vendor": "Fathom Video",
+    "bundleId": "video.fathom.electron",
+    "sourceType": "homebrew",
+    "caskName": "fathom"
+  },
+  {
     "id": "version_report",
     "name": "Version Report",
     "vendor": "Sherrod Software",
