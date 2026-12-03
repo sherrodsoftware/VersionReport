@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## Version Report 2026.12.03
 
 - **Fathom** is in the built-in library, with its icon, bringing it to 101 apps.
 
