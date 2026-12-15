@@ -351,6 +351,17 @@ final class VersionReportServiceTests: XCTestCase {
         XCTAssertEqual(service.groups.last?.appIDs, ["alpha", "beta"])
     }
 
+    func testGitHubReleaseTagIsReadFromTheLatestReleaseRedirect() {
+        func tag(_ string: String) -> String? {
+            VersionReportService.gitHubReleaseTag(fromReleasePageURL: URL(string: string)!)
+        }
+        XCTAssertEqual(tag("https://github.com/owner/repo/releases/tag/v2026.12.01"), "v2026.12.01")
+        XCTAssertEqual(tag("https://github.com/owner/repo/releases/tag/release/1.2"), "release/1.2")
+        // No releases: GitHub redirects to the releases list instead of a tag.
+        XCTAssertNil(tag("https://github.com/owner/repo/releases"))
+        XCTAssertNil(tag("https://example.com/owner/repo/releases/tag/v1.0"))
+    }
+
     func testIconsAreCachedAndReplacedWhenACustomIconIsSaved() {
         let service = makeService()
         let generic = service.icon(forID: "no_such_app")

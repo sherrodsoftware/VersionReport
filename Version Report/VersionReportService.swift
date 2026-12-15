@@ -1267,6 +1267,13 @@ final class VersionReportService {
         if httpResponse.statusCode == 403 || httpResponse.statusCode == 429 {
             let remaining = httpResponse.value(forHTTPHeaderField: "X-RateLimit-Remaining")
             if remaining == "0" || httpResponse.statusCode == 429 {
+                // The API allows 60 requests an hour per IP address without signing in, and
+                // everyone on the same network shares that allowance. The website's
+                // releases/latest page isn't counted against it and redirects to the newest
+                // release's tag, so fall back to that before reporting the limit.
+                if let info = await lookupGitHubReleaseFromWebsite(normalized) {
+                    return info
+                }
                 throw VersionFetchError.rateLimited(source: "GitHub")
             }
         }
@@ -1290,6 +1297,33 @@ final class VersionReportService {
         let version = release.tagName.hasPrefix("v") ? String(release.tagName.dropFirst()) : release.tagName
 
         return GitHubReleaseInfo(repoName: repoName, version: version, tagName: release.tagName)
+    }
+
+    /// Reads the newest release's tag from github.com/<repo>/releases/latest, which redirects
+    /// to /releases/tag/<tag>. A HEAD request follows the redirect without downloading the page.
+    func lookupGitHubReleaseFromWebsite(_ normalized: String) async -> GitHubReleaseInfo? {
+        guard let url = URL(string: "https://github.com/\(normalized)/releases/latest") else { return nil }
+        var request = URLRequest(url: url)
+        request.httpMethod = "HEAD"
+
+        guard let (_, response) = try? await URLSession.shared.data(for: request),
+              let http = response as? HTTPURLResponse, http.statusCode == 200,
+              let finalURL = http.url,
+              let tagName = Self.gitHubReleaseTag(fromReleasePageURL: finalURL) else { return nil }
+
+        let repoName = normalized.components(separatedBy: "/").last ?? normalized
+        let version = tagName.hasPrefix("v") ? String(tagName.dropFirst()) : tagName
+        return GitHubReleaseInfo(repoName: repoName, version: version, tagName: tagName)
+    }
+
+    /// The tag in a URL like https://github.com/owner/repo/releases/tag/v1.2.3, or nil for any
+    /// other page (a repository with no releases redirects to its releases list instead).
+    static func gitHubReleaseTag(fromReleasePageURL url: URL) -> String? {
+        let parts = url.pathComponents  // ["/", owner, repo, "releases", "tag", tag...]
+        guard url.host?.hasSuffix("github.com") == true,
+              parts.count >= 6, parts[3] == "releases", parts[4] == "tag" else { return nil }
+        let tag = parts[5...].joined(separator: "/")
+        return tag.isEmpty ? nil : tag
     }
 
     static func normalizeGitHubRepoPath(_ input: String) -> String {
