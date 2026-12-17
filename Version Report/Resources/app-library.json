@@ -845,6 +845,15 @@
     "caskName": "fathom"
   },
   {
+    "id": "set_a_light_3d",
+    "name": "set.a.light 3D",
+    "vendor": "elixxier Software",
+    "bundleId": "com.elixxier.set.a.light-3D-V3",
+    "parserType": "regex",
+    "parserValue": "\"softwareVersion\":\"v[0-9]+(\\.[0-9]+)+\"",
+    "versionURL": "https://www.elixxier.com/en/downloads/"
+  },
+  {
     "id": "version_report",
     "name": "Version Report",
     "vendor": "Sherrod Software",
