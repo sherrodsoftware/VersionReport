@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## Version Report 2026.12.17
 
 - **set.a.light 3D** is in the built-in library, with its icon, bringing it to 102 apps.
 - **GitHub's rate limit no longer stops checks.** Without signing in, GitHub allows 60 requests an hour, shared by everyone on the same network. When that runs out, Version Report now reads the newest release from the project's GitHub page instead of reporting "GitHub rate limit reached".
