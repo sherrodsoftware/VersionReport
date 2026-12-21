@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- **Forecast** has a new icon.
+
 ## Version Report 2026.12.17
 
 - **set.a.light 3D** is in the built-in library, with its icon, bringing it to 102 apps.
