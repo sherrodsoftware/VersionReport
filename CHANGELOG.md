@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## Version Report 2026.12.23
 
 - **Edits**, **Grok Bot**, and **Grok Build** are in the built-in library.
 - **Forecast** has a new icon.
