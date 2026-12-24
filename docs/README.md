@@ -15,7 +15,7 @@ installed apps.
 
 ## Key Features
 
--   Monitor configurable applications, from a built-in library of 102 apps or
+-   Monitor configurable applications, from a built-in library of 105 apps or
     added by hand
 -   Native macOS notifications and an optional Microsoft Teams webhook
 -   Keychain storage for the webhook URL

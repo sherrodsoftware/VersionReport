@@ -213,6 +213,16 @@
     "versionURL": "https://docs.hedge.video/editready/releases"
   },
   {
+    "id": "edits",
+    "name": "Edits",
+    "vendor": "Instagram",
+    "bundleId": "com.burbn.basel",
+    "parserType": "jq",
+    "parserValue": ".results.0.version",
+    "versionURL": "https://itunes.apple.com/lookup?id=6738967378&entity=macSoftware",
+    "sourceType": "appstore"
+  },
+  {
     "id": "elgato_stream_deck",
     "name": "Elgato Stream Deck",
     "vendor": "Elgato",
@@ -312,6 +322,22 @@
     "bundleId": "com.granola.app",
     "sourceType": "homebrew",
     "caskName": "granola"
+  },
+  {
+    "id": "grok_bot",
+    "name": "Grok Bot",
+    "vendor": "xAI",
+    "bundleId": "com.anysphere.sand",
+    "sourceType": "homebrew",
+    "caskName": "grok-bot"
+  },
+  {
+    "id": "grok_build",
+    "name": "Grok Build",
+    "vendor": "xAI",
+    "bundleId": "com.todesktop.230313mzl4w4u92",
+    "sourceType": "homebrew",
+    "caskName": "grok-build-app"
   },
   {
     "id": "handbrake",
